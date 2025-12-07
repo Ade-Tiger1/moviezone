@@ -33,9 +33,8 @@ const Nav = () => {
                     {/* <FaSearch size={20} /> */}
                 </form> 
                 <div className="search-box">
-                    <div className='bg-theme' onClick={()=> setIsToggle(!isToggle)}></div>
-                    <div className={isToggle ? "toggle-on": "inner-btn-toggle"} onClick={()=> setIsToggle(!isToggle)}>
-                        {/* {search} */}
+                    <div className="bg-theme" onClick={() => setIsToggle(!isToggle)}>
+                        <div className={isToggle ? "knob knob-on" : "knob"}></div>
                     </div>
                 </div>
             </div>

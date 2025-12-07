@@ -113,12 +113,12 @@ const Home = () => {
 
       {/* pagination */}
       <div className="d-flex justify-content-center gap-3 mb-5">
-        <button className="btn btn-outline-primary text-white" disabled={currentPage == 1 ? true: false} onClick={() => setCurrentPage(prev => prev - 1)}>prev</button>
+        <button className={isToggle ? "btn btn-outline-primary text-black": "btn btn-outline-primary text-white"} disabled={currentPage == 1 ? true: false} onClick={() => setCurrentPage(prev => prev - 1)}>prev</button>
           {paginateArray.map((page, index) => (
-            page >= 10 ? null :
+            page >= 5 ? null :
             <button key={index} className={currentPage == page ? "btn btn-danger": "btn btn-outline-primary text-white"} onClick={() => setCurrentPage(page)}>{page}</button>
           ))}
-        <button className="btn btn-outline-primary text-white" disabled={currentPage == 50 ? true: false} onClick={() => setCurrentPage(prev => prev + 1)}>next</button>
+        <button className={isToggle ? "btn btn-outline-primary text-black": "btn btn-outline-primary text-white"} disabled={currentPage == 50 ? true: false} onClick={() => setCurrentPage(prev => prev + 1)}>next</button>
       
       </div>
     </div>
