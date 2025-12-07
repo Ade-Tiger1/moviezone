@@ -1,0 +1,41 @@
+/* Reuse card grid styles similar to Home for consistency */
+.imageList{
+    display: grid;
+    place-content: center;
+}
+
+.imageItems{
+    position: relative;
+    transition: transform .3s ease-in-out;
+}
+
+.imageItems img{
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+.imageItems h4{
+    text-align: center;
+    color: red;
+    font-size: clamp(12px, 1.8vw, 16px);
+}
+
+.imageItems .icon{
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+}
+
+.imageItems:hover{
+    transform: scale(1.05);
+}
+
+.display-link{
+    text-decoration: none;
+}
+
+@media (max-width: 576px){
+    .imageItems{ padding: 0 4px; }
+}
+

@@ -1,0 +1,144 @@
+.trailer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 20px;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.trailer-player-container {
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.trailer-player-container .react-player {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: auto;
+}
+
+.trailer-iframe{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.trailer-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  color: white;
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3001;
+  transition: background 0.3s ease;
+}
+
+.trailer-close-btn:hover {
+  background: rgba(255, 0, 0, 0.8);
+}
+
+.trailer-loading {
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  padding: 40px;
+}
+
+.trailer-error {
+  color: #ff6b6b;
+  text-align: center;
+  font-size: 16px;
+  padding: 40px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .trailer-overlay {
+    padding: 10px;
+  }
+  
+  .trailer-player-container {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  
+  .trailer-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+  
+  .trailer-loading,
+  .trailer-error {
+    font-size: 14px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trailer-overlay {
+    padding: 5px;
+  }
+  
+  .trailer-player-container {
+    border-radius: 6px;
+  }
+  
+  .trailer-close-btn {
+    top: 5px;
+    right: 5px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .trailer-overlay {
+    padding: 5px;
+  }
+  
+  .trailer-player-container {
+    max-height: 90vh;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1400px) {
+  .trailer-player-container {
+    max-width: 1400px;
+  }
+}

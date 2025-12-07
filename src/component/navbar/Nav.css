@@ -1,0 +1,96 @@
+.nav-input{
+    border-radius: 15px;
+    padding: 5px 15px;
+    margin-right: 5px;
+    outline: none;
+    border: 0;
+    box-shadow: 3px 2px 3px #333;
+}
+
+.bg-theme{
+    background-color: grey;
+    width: 56px;
+    height: 24px;
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+}
+/* unified knob */
+.inner-btn-toggle{
+    background-color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    position: absolute;
+    top: 18px;
+    right: 107px;
+    transition: right 0.3s ease-in-out;
+}
+
+/* hover on color switch */
+.toggle-on{
+    background-color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    position: absolute;
+    top: 18px;
+    right: 78px;
+    transition: right 0.3s ease-in-out;
+}
+
+
+
+/* on toggle */
+/* .bg-theme{
+    background-color: grey;
+    border: 1px solid black;
+    width: 60px;
+    height: 20px;
+    border-radius: 15px;
+    padding: 15px 15px;
+    position: relative;
+} */
+
+/* remove legacy toggle-on/inner-btn-toggle, replaced by .knob */
+
+/* nav link active */
+
+/* Responsive */
+@media (max-width: 600px){
+    /* limit changes strictly to collapsed dropdown content */
+    #menu form{ width: 100%; }
+    #menu .nav-input{ width: 100%; margin-right: 0; }
+    #menu .search-box{ display: flex; width: 100%; align-items: center; gap: 10px; margin-top: 10px; }
+    /* place knob inside track; relative to .bg-theme */
+    #menu .bg-theme{ width: 56px; height: 24px; position: relative; }
+    #menu .inner-btn-toggle{ top: 254px; left: 14px; right: auto; transition: left 0.3s ease-in-out; }
+    #menu .toggle-on{ top: 254px; left: 45px; right: auto; transition: left 0.3s ease-in-out; }
+}
+
+/* Tablet: use the same dropdown behavior and styling as mobile */
+@media (min-width: 600px) and (max-width: 991.98px){
+    /* force collapse UI like mobile for navbar-expand-sm */
+    .navbar.navbar-expand-sm .navbar-toggler{ display: block; }
+    .navbar.navbar-expand-sm .navbar-collapse{ display: none !important; }
+    .navbar.navbar-expand-sm .navbar-collapse.show{ display: block !important; }
+
+    /* Top row (space-between): brand and toggler; Second row: dropdown full width */
+    .navbar{ width: 100%; }
+    .navbar .container{ display: flex !important; justify-content: space-between !important; align-items: center; gap: 0; flex-wrap: wrap; padding-left: 12px; padding-right: 12px; width: 100%; max-width: 100% !important; }
+    .navbar .navbar-brand{ order: 1; margin-right: auto !important; flex: 0 0 auto; }
+    .navbar .navbar-toggler{ order: 2; margin-left: auto !important; flex: 0 0 auto; }
+    .navbar #menu{ order: 3; flex: 0 0 100%; width: 100%; }
+
+    /* reuse mobile dropdown layout inside #menu */
+    #menu{ display: block; }
+    #menu .navbar-nav{ display: block; width: 100%; }
+    #menu .navbar-nav .nav-item{ display: block; width: 100%; }
+    #menu .navbar-nav .nav-link{ display: block; width: 100%; }
+    #menu form{ width: 100%; display: block; }
+    #menu .nav-input{ width: 100%; margin-right: 0; }
+    #menu .search-box{ display: block; width: 100%; margin-top: 10px; }
+    #menu .bg-theme{ width: 56px; height: 24px; position: relative; }
+    #menu .inner-btn-toggle{ top: 254px; left: 14px; right: auto; transition: left 0.3s ease-in-out; }
+    #menu .toggle-on{ top: 254px; left: 45px; right: auto; transition: left 0.3s ease-in-out; }
+}

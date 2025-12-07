@@ -1,0 +1,65 @@
+#container {
+    opacity: 0.4;
+    position: relative;
+}
+
+#no-container {
+    opacity: 1;
+    position: relative;
+}
+
+.no-icon{
+    display: none;
+}
+
+.light-theme{
+    color: #fff;
+}
+
+.dark-theme{
+    color: red;
+}
+
+.close-icon{
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 999;
+}
+
+.exit-icon{
+    display: none;
+}
+
+/* add movie-image block like Movie page for consistency */
+.movie-image{
+    position: relative;
+}
+
+.icon{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.movie-image img{
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    border-radius: 25px;      
+    object-fit: cover;  
+}
+
+@media (max-width: 992px){
+    .movie-image img{ max-width: 520px; }
+}
+
+@media (max-width: 768px){
+    .movie-image img{ max-width: 100%; }
+}
+
+@media (max-width: 576px){
+    .icon{ font-size: 56px; }
+    .close-icon{ top: 12px; right: 12px; }
+}
