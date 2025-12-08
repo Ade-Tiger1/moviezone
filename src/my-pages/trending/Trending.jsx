@@ -54,13 +54,31 @@ const Trending = () => {
 
       {/* pagination */}
       <div className="d-flex justify-content-center gap-3 mb-5">
-        <button className={isToggle ? "btn btn-outline-primary text-black": "btn btn-outline-primary text-white"} disabled={currentTrendPage == 1 ? true: false} onClick={() => setCurrentTrendPage(prev => prev - 1)}>prev</button>
-          {paginateArray.map((page, index) => (
-            page >= 5 ? null :
-            <button key={index} className={currentTrendPage == page ? "btn btn-danger": "btn btn-outline-primary text-white"} onClick={() => setCurrentTrendPage(page)}>{page}</button>
-          ))}
-        <button className={isToggle ? "btn btn-outline-primary text-black": "btn btn-outline-primary text-white"} disabled={currentTrendPage == 50 ? true: false} onClick={() => setCurrentTrendPage(prev => prev + 1)}>next</button>
-      
+
+        {/* PREV */}
+        <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`} disabled={currentTrendPage === 1}
+          onClick={() => setCurrentTrendPage(prev => prev - 1)}
+        >
+          Prev
+        </button>
+
+        {/* PAGE NUMBERS */}
+        {paginateArray.map((page, index) =>
+          page >= 5 ? null : (
+            <button type="button" key={index} className={`btn ${currentTrendPage === page? "btn-danger": isToggle? "btn-outline-primary": "btn-outline-primary"}`}
+              onClick={() => setCurrentTrendPage(page)}
+            >
+              {page}
+            </button>
+          )
+        )}
+
+        {/* NEXT */}
+        <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`} disabled={currentTrendPage === 100}
+          onClick={() => setCurrentTrendPage(prev => prev + 1)}
+        >
+          Next
+        </button>
       </div>
     </div>
   )

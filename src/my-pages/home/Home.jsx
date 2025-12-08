@@ -113,7 +113,7 @@ const Home = () => {
 
       {/* pagination */}
       {/* pagination */}
-      `<div className="d-flex justify-content-center gap-3 mb-5">
+      <div className="d-flex justify-content-center gap-3 mb-5">
 
         {/* PREV */}
         <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`} disabled={currentPage === 1}
@@ -134,7 +134,7 @@ const Home = () => {
         )}
 
         {/* NEXT */}
-        <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`}disabled={currentPage === 50}
+        <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`} disabled={currentPage === 100}
           onClick={() => setCurrentPage(prev => prev + 1)}
         >
           Next

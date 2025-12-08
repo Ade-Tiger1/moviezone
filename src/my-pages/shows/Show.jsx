@@ -34,15 +34,33 @@ const Show = () => {
 
         {/* pagination */}
         <div className="d-flex justify-content-center gap-3 mb-5">
-          <button className={isToggle ? "btn btn-outline-primary text-black": "btn btn-outline-primary text-white"} disabled={showCurrentPage == 1 ? true: false} onClick={() => setShowCurrentPage(prev => prev - 1)}>prev</button>
-            {paginateArray.map((page, index) => (
-              page >= 5 ? null :
-              <button key={index} className={showCurrentPage == page ? "btn btn-danger": "btn btn-outline-primary text-white"} onClick={() => setShowCurrentPage(page)}>{page}</button>
-            ))}
-          <button className={isToggle ? "btn btn-outline-primary text-black": "btn btn-outline-primary text-white"} disabled={showCurrentPage == 50 ? true: false} onClick={() => setShowCurrentPage(prev => prev + 1)}>next</button>
-        
-        </div>
+
+        {/* PREV */}
+        <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`} disabled={showCurrentPage === 1}
+          onClick={() => setShowCurrentPage(prev => prev - 1)}
+        >
+          Prev
+        </button>
+
+        {/* PAGE NUMBERS */}
+        {paginateArray.map((page, index) =>
+          page >= 5 ? null : (
+            <button type="button" key={index} className={`btn ${showCurrentPage === page? "btn-danger": isToggle? "btn-outline-primary": "btn-outline-primary"}`}
+              onClick={() => setShowCurrentPage(page)}
+            >
+              {page}
+            </button>
+          )
+        )}
+
+        {/* NEXT */}
+        <button type="button" className={`btn ${isToggle ? "btn-outline-primary" : "btn-outline-primary"}`} disabled={showCurrentPage === 100}
+          onClick={() => setShowCurrentPage(prev => prev + 1)}
+        >
+          Next
+        </button>
       </div>
+    </div>
   )
 }
 
