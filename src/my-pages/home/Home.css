@@ -73,6 +73,25 @@
     text-decoration: none;
 }
 
+
+.paginate-active{
+    background-color: red;
+    color: white;
+    border-radius: 5px;
+}
+.toggle-is-on{
+    background-color: black;
+    border: 1px solid blue;
+    color: white;
+    border-radius: 5px;
+}
+.paginate-non-active{
+    background-color: blue;
+    color: black;
+    border-radius: 5px;
+    border: 1px solid blue;
+}
+
 /* Responsive tweaks */
 @media (max-width: 992px){
     .images{
@@ -95,3 +114,5 @@
         padding: 0 4px;
     }
 }
+
+
